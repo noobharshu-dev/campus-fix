@@ -147,6 +147,42 @@ export interface PublicIssueDetail {
   photos: PublicIssuePhoto[];
   events: IssueEvent[];
   canSeeEvents: boolean;
+  isReporter: boolean;
+}
+
+export interface MyReportItem {
+  id: string;
+  category: string;
+  block: string;
+  floor: string;
+  room: string;
+  department: string;
+  description: string | null;
+  status: IssueStatus;
+  handledBy: string | null;
+  reopenCount: number;
+  createdAt: string;
+  doneAt: string | null;
+  autoCloseAt: string | null;
+  closedAt: string | null;
+  daysOpen: number;
+}
+
+export interface NotificationRow {
+  id: string;
+  user_id: string;
+  issue_id: string | null;
+  message: string;
+  read: boolean;
+  created_at: string;
+}
+
+export interface NotificationItem {
+  id: string;
+  issueId: string | null;
+  message: string;
+  read: boolean;
+  createdAt: string;
 }
 
 export interface CurrentUserSummary {

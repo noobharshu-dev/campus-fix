@@ -57,14 +57,18 @@ export function BottomNav({ user }: BottomNavProps) {
           <span>Report</span>
         </Link>
 
-        <span
-          aria-disabled="true"
-          title="My reports arrive in Phase 4"
-          className="flex min-h-[var(--tap-min)] cursor-not-allowed flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-[var(--radius-md)] px-2 text-[var(--text-xs)] font-medium text-[var(--text-muted)] opacity-60"
+        <Link
+          href="/my"
+          aria-current={pathname === "/my" ? "page" : undefined}
+          className={`flex min-h-[var(--tap-min)] flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-[var(--radius-md)] px-2 text-[var(--text-xs)] font-semibold ${
+            pathname === "/my"
+              ? "bg-[var(--brand-soft)] text-[var(--brand-ink)]"
+              : "text-[var(--text-muted)]"
+          }`}
         >
           <User className="h-5 w-5" aria-hidden="true" />
           <span>My</span>
-        </span>
+        </Link>
 
         {(user?.role === "hod" || user?.role === "admin") && (
           <Link

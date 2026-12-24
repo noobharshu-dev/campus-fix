@@ -133,16 +133,27 @@ export async function getPublicIssueById(
 
     let events: IssueEvent[] = [];
     let canSeeEvents = false;
+    let isReporter = false;
     const {
       data: { user },
     } = await supabase.auth.getUser();
 
     if (user) {
-      const { data: eventRows } = await supabase
-        .from("issue_events")
-        .select("id, issue_id, event, note, created_at")
-        .eq("issue_id", issueId)
-        .order("created_at", { ascending: true });
+      const [{ data: eventRows }, { data: ownIssue }] = await Promise.all([
+        supabase
+          .from("issue_events")
+          .select("id, issue_id, event, note, created_at")
+          .eq("issue_id", issueId)
+          .order("created_at", { ascending: true }),
+        // Check ownership strictly on the server; only expose boolean isReporter.
+        supabase
+          .from("issues")
+          .select("reporter_id")
+          .eq("id", issueId)
+          .maybeSingle<{ reporter_id: string | null }>(),
+      ]);
+
+      isReporter = Boolean(ownIssue && ownIssue.reporter_id === user.id);
 
       if (eventRows && eventRows.length > 0) {
         canSeeEvents = true;
@@ -156,7 +167,7 @@ export async function getPublicIssueById(
       }
     }
 
-    return { issue, photos, events, canSeeEvents };
+    return { issue, photos, events, canSeeEvents, isReporter };
   } catch (error) {
     throw toAppError(error);
   }

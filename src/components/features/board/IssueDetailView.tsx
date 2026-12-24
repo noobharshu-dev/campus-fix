@@ -2,6 +2,7 @@ import { ArrowLeft, Clock, MapPin, Upload, UserCheck } from "lucide-react";
 import Link from "next/link";
 import { BeforeAfterSlider } from "@/components/features/board/BeforeAfterSlider";
 import { IssueMeTooButton } from "@/components/features/board/IssueMeTooButton";
+import { ReporterResolutionPanel } from "@/components/features/board/ReporterResolutionPanel";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { formatDaysOpen, formatLocalDate } from "@/lib/utils/dates";
 import { STATUS_META } from "@/lib/utils/status";
@@ -130,6 +131,12 @@ export function IssueDetailView({
           </div>
         )}
       </section>
+
+      {/* Reporter confirmation or reopen panel (strictly original reporter) */}
+      {detail.isReporter &&
+        (issue.status === "done" || issue.status === "auto_closed") && (
+          <ReporterResolutionPanel issueId={issue.id} status={issue.status} />
+        )}
 
       {/* Signature before/after comparison when both photos exist */}
       {reportPhoto && afterPhoto && (

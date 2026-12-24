@@ -4,6 +4,7 @@ import { Bell, LogIn, LogOut, Plus } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
+import { NotificationBell } from "@/components/features/notifications/NotificationBell";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { signOut } from "@/lib/api/auth";
 import type { CurrentUserSummary } from "@/types/database";
@@ -58,13 +59,17 @@ export function TopHeader({ user }: TopHeaderProps) {
             >
               Board
             </Link>
-            <span
-              aria-disabled="true"
-              title="Available in Phase 4"
-              className="cursor-not-allowed whitespace-nowrap rounded-[var(--radius-md)] px-3 py-2 text-[var(--text-sm)] font-medium text-[var(--text-muted)] opacity-60"
+            <Link
+              href="/my"
+              aria-current={pathname === "/my" ? "page" : undefined}
+              className={`whitespace-nowrap rounded-[var(--radius-md)] px-3 py-2 text-[var(--text-sm)] font-semibold ${
+                pathname === "/my"
+                  ? "bg-[var(--brand-soft)] text-[var(--brand-ink)]"
+                  : "text-[var(--text-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text)]"
+              }`}
             >
               My reports
-            </span>
+            </Link>
             {(user?.role === "hod" || user?.role === "admin") && (
               <Link
                 href="/hod"
@@ -101,15 +106,19 @@ export function TopHeader({ user }: TopHeaderProps) {
 
           <ThemeToggle />
 
-          <button
-            type="button"
-            disabled
-            aria-label="Notifications (coming soon)"
-            title="In-app notifications arrive in Phase 4"
-            className="inline-flex min-h-[var(--tap-min)] min-w-[var(--tap-min)] cursor-not-allowed items-center justify-center rounded-[var(--radius-md)] text-[var(--text-muted)] opacity-65"
-          >
-            <Bell className="h-5 w-5" aria-hidden="true" />
-          </button>
+          {user ? (
+            <NotificationBell userId={user.id} />
+          ) : (
+            <button
+              type="button"
+              disabled
+              aria-label="Log in to view notifications"
+              title="Log in to view notifications"
+              className="inline-flex min-h-[var(--tap-min)] min-w-[var(--tap-min)] cursor-not-allowed items-center justify-center rounded-[var(--radius-md)] text-[var(--text-muted)] opacity-65"
+            >
+              <Bell className="h-5 w-5" aria-hidden="true" />
+            </button>
+          )}
 
           {user ? (
             <button

@@ -90,8 +90,13 @@ export function toUserMessage(error: unknown): string {
     return "This issue was already updated. Refreshing the latest status.";
   }
 
-  if (msg.includes("invalid photo path") || msg.includes("photo required")) {
-    return "Could not verify the uploaded photo. Please capture or upload the photo again.";
+  if (
+    msg.includes("invalid photo path") ||
+    msg.includes("photo required") ||
+    msg.includes("confirmation photo required") ||
+    msg.includes("new photo required to reopen")
+  ) {
+    return "A live camera photo is required. Please take a photo and try again.";
   }
 
   if (msg.includes("unknown location")) {
