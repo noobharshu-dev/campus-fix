@@ -4,8 +4,10 @@ import {
   Bricolage_Grotesque,
   JetBrains_Mono,
 } from "next/font/google";
+import { InstallPrompt } from "@/components/features/pwa/InstallPrompt";
 import { AppShell } from "@/components/layout/AppShell";
 import { QueryProvider } from "@/components/providers/QueryProvider";
+import { SerwistClientProvider } from "@/components/providers/SerwistClientProvider";
 import { getCurrentUserSummary } from "@/lib/api/session";
 import "./globals.css";
 
@@ -34,6 +36,21 @@ export const metadata: Metadata = {
   title: "CampusFix — Campus Issue Tracker",
   description:
     "Report broken fans, lights, and taps on campus in seconds. Track progress on a public board and verify fixes with proof.",
+  applicationName: "CampusFix",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "CampusFix",
+  },
+  icons: {
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [
+      { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
 };
 
 export const viewport: Viewport = {
@@ -57,9 +74,12 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <body>
-        <QueryProvider>
-          <AppShell user={user}>{children}</AppShell>
-        </QueryProvider>
+        <SerwistClientProvider>
+          <QueryProvider>
+            <AppShell user={user}>{children}</AppShell>
+            <InstallPrompt />
+          </QueryProvider>
+        </SerwistClientProvider>
       </body>
     </html>
   );

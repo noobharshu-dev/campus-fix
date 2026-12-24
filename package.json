@@ -18,13 +18,16 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@serwist/turbopack": "^9.6.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "esbuild": "^0.28.2",
     "eslint": "^9.0.0",
     "eslint-config-next": "^16.5.3",
     "postcss": "^8.5.0",
+    "serwist": "^9.6.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.8.0"
   }

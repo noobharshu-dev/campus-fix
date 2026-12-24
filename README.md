@@ -2,7 +2,22 @@
 
 A mobile-first PWA where students report campus problems (fans, lights, taps, projectors) with a photo, HODs resolve them, and everyone tracks status on an anonymous public board.
 
-Built with Next.js (App Router, TypeScript, Tailwind CSS) and Supabase (Postgres, Auth, Storage).
+Built with Next.js (App Router, TypeScript, Tailwind CSS), Serwist (PWA), and Supabase (Postgres, Auth, Storage, Realtime).
+
+## How it works
+
+1. **Report fast (`/report`):** Snap a live photo (or upload from gallery, tagged `Uploaded`), tap location and category chips, and send. Photos are compressed to ~1280px JPEG under 300 KB (stripping location metadata). Similar open issues appear inline so students can tap **Me too** instead of filing a duplicate. Drafts stay in `sessionStorage` across login.
+2. **Public accountability (`/` & `/issue/[id]`):** Everyone can browse the anonymous public board (`public_issues`, no reporter identity) showing report counts and days open, polling every 30 seconds while visible.
+3. **Department resolution (`/hod`):** Each HOD sees their department's queue with disputed issues pinned on top and sorted by student report count. They mark issues **In progress**, note who is handling it, and tap **Done** (optional live-camera photo).
+4. **Proof of fix (`/issue/[id]` & `/my`):** The original reporter gets a live notification and must confirm with a **live camera photo** (*Yes, it is fixed* → verified with a before/after slider) or reopen (*Still broken* → disputed with side-by-side photos). Issues with no reply after 3 days auto-close as **Resolved (not verified)**.
+
+## Screenshots
+
+_Add phone screenshots (375px wide) before the demo:_
+- Public board (`/`) — _placeholder_
+- Fast report flow (`/report`) — _placeholder_
+- Before / after proof slider (`/issue/[id]`) — _placeholder_
+- HOD department queue (`/hod`) — _placeholder_
 
 ## Architecture
 
@@ -113,7 +128,8 @@ Setup steps:
 - **Phase 3 (HOD flow):** Complete — server-guarded `/hod` queue (`hod` and `admin` roles only, everyone else redirected) reading `public_issues` filtered by department with disputed (`reopened`) issues pinned on top and sorted by report count descending; `Start work` (`mark_in_progress`), `Mark as done` (`mark_done` with optional live-camera-only photo — no gallery upload), optional `handled_by` note, side-by-side reopen vs earlier photos, and `hod_reply` for disputed issues.
 - **Phase 4 (Close the loop):** Complete — reporter-only `"Is it fixed?"` panel on `/issue/[id]` (`confirm_fixed` and `reopen_issue` with live-camera-only proof photos), `/my` page listing the user's own reports (`issues`) and notifications, live header `NotificationBell` subscribed via Supabase Realtime (`INSERT`/`UPDATE` on `notifications`, unread count badge, `read`-only updates), and `auto_closed` shown as `Resolved (not verified)`.
 - **Phase 5 (Email & weekly digest):** Complete (code & setup SQL) — `notify-status-email` and `weekly-hod-digest` Supabase Edge Functions using Resend with secret-header verification and HTML escaping, plus `supabase/email_setup.sql`. Requires deploying functions & adding Resend secrets in Supabase.
-- **Upcoming:** Phase 6 (Serwist PWA), Phase 7 (hardening & legal pages).
+- **Phase 6 (PWA & demo polish):** Complete — web manifest (`/manifest.webmanifest`), mineral teal PNG icons (`192`, `512`, `maskable`, `apple-touch-icon`), Serwist service worker (`/serwist/sw.js` via `@serwist/turbopack`), `/~offline` fallback page, dismissible install prompt, loading/empty/camera-denied states, and README "How it works" + screenshots section.
+- **Upcoming:** Phase 7 (hardening, `/admin`, account deletion, & legal pages).
 
 ## Open-licensed fonts & icons
 - **Bricolage Grotesque** (headings) — SIL Open Font License via Google Fonts (`next/font/google`).
