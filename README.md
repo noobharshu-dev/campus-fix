@@ -129,10 +129,18 @@ Setup steps:
 - **Phase 4 (Close the loop):** Complete — reporter-only `"Is it fixed?"` panel on `/issue/[id]` (`confirm_fixed` and `reopen_issue` with live-camera-only proof photos), `/my` page listing the user's own reports (`issues`) and notifications, live header `NotificationBell` subscribed via Supabase Realtime (`INSERT`/`UPDATE` on `notifications`, unread count badge, `read`-only updates), and `auto_closed` shown as `Resolved (not verified)`.
 - **Phase 5 (Email & weekly digest):** Complete (code & setup SQL) — `notify-status-email` and `weekly-hod-digest` Supabase Edge Functions using Resend with secret-header verification and HTML escaping, plus `supabase/email_setup.sql`. Requires deploying functions & adding Resend secrets in Supabase.
 - **Phase 6 (PWA & demo polish):** Complete — web manifest (`/manifest.webmanifest`), mineral teal PNG icons (`192`, `512`, `maskable`, `apple-touch-icon`), Serwist service worker (`/serwist/sw.js` via `@serwist/turbopack`), `/~offline` fallback page, dismissible install prompt, loading/empty/camera-denied states, and README "How it works" + screenshots section.
-- **Upcoming:** Phase 7 (hardening, `/admin`, account deletion, & legal pages).
+- **Phase 7 (Hardening, legal pages & cleanup):** Complete — server-guarded `/admin` (second-reopen review, hide/unhide, ban user, unban by email), `Delete my account` on `/my` with `delete-account` Supabase Edge Function, `/privacy` and `/terms` plain-English pages, linked sign-up consent checkbox, footer links with placeholder contact email (`src/lib/config/site.ts`), Open Graph / Twitter `1200×630` preview card, and shared mapper cleanup.
 
-## Open-licensed fonts & icons
+### Deploy account deletion Edge Function (Phase 7)
+```bash
+npx supabase functions deploy delete-account --no-verify-jwt
+```
+*(The function verifies the caller's Supabase Auth JWT directly inside the handler and never trusts a client-sent user ID.)*
+
+## Open-licensed fonts, icons & key libraries
 - **Bricolage Grotesque** (headings) — SIL Open Font License via Google Fonts (`next/font/google`).
 - **Atkinson Hyperlegible Next** (body) — SIL Open Font License via Google Fonts (`next/font/google`).
 - **JetBrains Mono** (counters/IDs, slashed zeros) — SIL Open Font License via Google Fonts (`next/font/google`).
 - **Lucide React** (icons) — ISC License.
+- **Serwist** (`@serwist/turbopack`, `serwist`) — MIT License.
+- **TanStack Query** (`@tanstack/react-query`) — MIT License.

@@ -16,10 +16,8 @@ export function AppShell({ user, children }: AppShellProps) {
   return (
     <div className="flex min-h-[100svh] flex-col">
       <TopHeader user={user} />
-      <main className="app-main-padding flex-1">{children}</main>
-      <div className="hidden md:block">
-        <Footer />
-      </div>
+      <main className="flex-1">{children}</main>
+      <Footer />
       <BottomNav user={user} />
     </div>
   );

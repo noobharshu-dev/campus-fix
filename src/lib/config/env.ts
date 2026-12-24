@@ -1,3 +1,5 @@
+import { SITE_CONFIG } from "@/lib/config/site";
+
 /**
  * Central environment configuration.
  * All env var reads must happen here (never scattered across components).
@@ -11,6 +13,11 @@ export interface PublicEnvConfig {
 }
 
 const DEFAULT_ALLOWED_EMAIL_DOMAIN = "rcciit.edu.in";
+
+/** Returns the public canonical site URL for Open Graph / metadata. */
+export function getSiteUrl(): string {
+  return process.env.NEXT_PUBLIC_SITE_URL?.trim() || SITE_CONFIG.defaultUrl;
+}
 
 /** Reads the allowed college email domain for student sign-up hints and client checks. */
 export function getAllowedEmailDomain(): string {

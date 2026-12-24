@@ -86,14 +86,18 @@ export function BottomNav({ user }: BottomNavProps) {
         )}
 
         {user?.role === "admin" && (
-          <span
-            aria-disabled="true"
-            title="Admin page arrives in Phase 7"
-            className="flex min-h-[var(--tap-min)] cursor-not-allowed flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-[var(--radius-md)] px-2 text-[var(--text-xs)] font-medium text-[var(--text-muted)] opacity-60"
+          <Link
+            href="/admin"
+            aria-current={pathname === "/admin" ? "page" : undefined}
+            className={`flex min-h-[var(--tap-min)] flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-[var(--radius-md)] px-1 text-[var(--text-xs)] font-semibold ${
+              pathname === "/admin"
+                ? "bg-[var(--brand-soft)] text-[var(--brand-ink)]"
+                : "text-[var(--text-muted)]"
+            }`}
           >
             <ShieldCheck className="h-5 w-5" aria-hidden="true" />
             <span>Admin</span>
-          </span>
+          </Link>
         )}
       </div>
     </nav>

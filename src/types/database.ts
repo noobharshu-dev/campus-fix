@@ -185,6 +185,24 @@ export interface NotificationItem {
   createdAt: string;
 }
 
+export interface AdminIssueItem {
+  id: string;
+  category: string;
+  block: string;
+  floor: string;
+  room: string;
+  department: string;
+  description: string | null;
+  status: IssueStatus;
+  reopenCount: number;
+  adminReview: boolean;
+  hidden: boolean;
+  reporterId: string | null;
+  reporterName: string | null;
+  reporterBanned: boolean;
+  createdAt: string;
+}
+
 export interface CurrentUserSummary {
   id: string;
   email: string;

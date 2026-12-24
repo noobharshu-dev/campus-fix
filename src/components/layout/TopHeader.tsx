@@ -84,13 +84,17 @@ export function TopHeader({ user }: TopHeaderProps) {
               </Link>
             )}
             {user?.role === "admin" && (
-              <span
-                aria-disabled="true"
-                title="Available in Phase 7"
-                className="cursor-not-allowed whitespace-nowrap rounded-[var(--radius-md)] px-3 py-2 text-[var(--text-sm)] font-medium text-[var(--text-muted)] opacity-60"
+              <Link
+                href="/admin"
+                aria-current={pathname === "/admin" ? "page" : undefined}
+                className={`whitespace-nowrap rounded-[var(--radius-md)] px-3 py-2 text-[var(--text-sm)] font-semibold ${
+                  pathname === "/admin"
+                    ? "bg-[var(--brand-soft)] text-[var(--brand-ink)]"
+                    : "text-[var(--text-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text)]"
+                }`}
               >
                 Admin
-              </span>
+              </Link>
             )}
           </nav>
         </div>

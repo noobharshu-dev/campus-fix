@@ -9,6 +9,7 @@ import {
   Plus,
 } from "lucide-react";
 import Link from "next/link";
+import { DeleteAccountSection } from "@/components/features/my/DeleteAccountSection";
 import { NotificationList } from "@/components/features/notifications/NotificationList";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { useNotifications } from "@/hooks/useNotifications";
@@ -203,6 +204,9 @@ export function MyPageClient({
           markingAll={markingAll}
         />
       </section>
+
+      {/* Account deletion section */}
+      <DeleteAccountSection />
     </div>
   );
 }

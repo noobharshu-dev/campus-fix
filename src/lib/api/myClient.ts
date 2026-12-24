@@ -159,3 +159,21 @@ export function subscribeToNotifications(
     void supabase.removeChannel(channel);
   };
 }
+
+/**
+ * Calls the server-only `delete-account` Supabase Edge Function to remove
+ * the caller's uploaded photos and delete their auth account, then signs out.
+ * Calls: functions.invoke("delete-account").
+ */
+export async function deleteMyAccount(): Promise<void> {
+  try {
+    const supabase = createBrowserClient();
+    const { error } = await supabase.functions.invoke("delete-account", {
+      method: "POST",
+    });
+    if (error) throw toAppError(error);
+    await supabase.auth.signOut();
+  } catch (error) {
+    throw toAppError(error);
+  }
+}

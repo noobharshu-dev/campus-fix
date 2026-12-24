@@ -9,6 +9,8 @@ import { AppShell } from "@/components/layout/AppShell";
 import { QueryProvider } from "@/components/providers/QueryProvider";
 import { SerwistClientProvider } from "@/components/providers/SerwistClientProvider";
 import { getCurrentUserSummary } from "@/lib/api/session";
+import { getSiteUrl } from "@/lib/config/env";
+import { SITE_CONFIG } from "@/lib/config/site";
 import "./globals.css";
 
 const bricolageGrotesque = Bricolage_Grotesque({
@@ -33,14 +35,28 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: "CampusFix — Campus Issue Tracker",
   description:
     "Report broken fans, lights, and taps on campus in seconds. Track progress on a public board and verify fixes with proof.",
-  applicationName: "CampusFix",
+  applicationName: SITE_CONFIG.name,
+  openGraph: {
+    type: "website",
+    siteName: SITE_CONFIG.name,
+    title: "CampusFix — Campus Issue Tracker",
+    description:
+      "Report broken fans, lights, and taps on campus in seconds. Track progress on a public board and verify fixes with proof.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CampusFix — Campus Issue Tracker",
+    description:
+      "Report broken fans, lights, and taps on campus in seconds. Track progress on a public board and verify fixes with proof.",
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "CampusFix",
+    title: SITE_CONFIG.name,
   },
   icons: {
     icon: [

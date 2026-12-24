@@ -1,6 +1,10 @@
 import {
+  ISSUE_EVENT_SELECT,
   ISSUE_PHOTOS_BUCKET,
+  PUBLIC_ISSUE_PHOTO_SELECT,
   PUBLIC_ISSUE_SELECT,
+  mapIssueEventRow,
+  mapPublicIssuePhotoRow,
   mapPublicIssueRow,
   mapPublicIssueRows,
 } from "@/lib/api/mappers";
@@ -61,7 +65,7 @@ export async function listPublicIssues(
     const issueIds = rows.map((row) => row.id);
     const { data: photoRows, error: photosError } = await supabase
       .from("public_issue_photos")
-      .select("id, issue_id, kind, source, storage_path, created_at")
+      .select(PUBLIC_ISSUE_PHOTO_SELECT)
       .in("issue_id", issueIds)
       .eq("kind", "report");
 
@@ -108,7 +112,7 @@ export async function getPublicIssueById(
 
     const { data: photoRows, error: photosError } = await supabase
       .from("public_issue_photos")
-      .select("id, issue_id, kind, source, storage_path, created_at")
+      .select(PUBLIC_ISSUE_PHOTO_SELECT)
       .eq("issue_id", issueId)
       .order("created_at", { ascending: true });
 
@@ -119,14 +123,9 @@ export async function getPublicIssueById(
         .publicUrl;
 
     const rawPhotos = (photoRows ?? []) as PublicIssuePhotoRow[];
-    const photos: PublicIssuePhoto[] = rawPhotos.map((photo) => ({
-      id: photo.id,
-      issueId: photo.issue_id,
-      kind: photo.kind,
-      source: photo.source,
-      url: getUrl(photo.storage_path),
-      createdAt: photo.created_at,
-    }));
+    const photos: PublicIssuePhoto[] = rawPhotos.map((photo) =>
+      mapPublicIssuePhotoRow(photo, getUrl)
+    );
 
     const reportPhotoRow = rawPhotos.find((p) => p.kind === "report");
     const issue = mapPublicIssueRow(issueRow, reportPhotoRow, getUrl);
@@ -142,7 +141,7 @@ export async function getPublicIssueById(
       const [{ data: eventRows }, { data: ownIssue }] = await Promise.all([
         supabase
           .from("issue_events")
-          .select("id, issue_id, event, note, created_at")
+          .select(ISSUE_EVENT_SELECT)
           .eq("issue_id", issueId)
           .order("created_at", { ascending: true }),
         // Check ownership strictly on the server; only expose boolean isReporter.
@@ -157,13 +156,7 @@ export async function getPublicIssueById(
 
       if (eventRows && eventRows.length > 0) {
         canSeeEvents = true;
-        events = (eventRows as IssueEventRow[]).map((ev) => ({
-          id: ev.id,
-          issueId: ev.issue_id,
-          event: ev.event,
-          note: ev.note,
-          createdAt: ev.created_at,
-        }));
+        events = (eventRows as IssueEventRow[]).map(mapIssueEventRow);
       }
     }
 

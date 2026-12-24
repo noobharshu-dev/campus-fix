@@ -199,8 +199,21 @@ export function SignupForm({ nextPath, allowedDomain }: SignupFormProps) {
             className="mt-1 h-4 w-4 shrink-0 accent-[var(--brand)]"
           />
           <span>
-            I agree to report only real campus issues and follow the Terms and
-            Privacy Policy.
+            I agree to the{" "}
+            <Link
+              href="/terms"
+              className="font-semibold text-[var(--brand)] underline underline-offset-2"
+            >
+              Terms of Use
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="/privacy"
+              className="font-semibold text-[var(--brand)] underline underline-offset-2"
+            >
+              Privacy Policy
+            </Link>
+            .
           </span>
         </label>
         {termsError && (
