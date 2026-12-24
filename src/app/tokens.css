@@ -1,0 +1,183 @@
+/* Design tokens from docs/UX_FLOW.md section 6 — Deep Mineral Teal (hue ~192) */
+
+:root {
+  /* Surfaces (cool teal-tinted neutrals) */
+  --bg: #f4f8f9;
+  --surface: #ffffff;
+  --surface-subtle: #e8f0f2;
+  --surface-strong: #d8e5e8;
+  --border: #b8ccd1;
+  --border-strong: #6e8e96;
+
+  /* Text */
+  --text: #0e1f24;
+  --text-muted: #3d5a62;
+  --text-inverse: #f4f8f9;
+
+  /* Brand (hue 192) */
+  --brand: #0d5e6d;
+  --brand-hover: #094a56;
+  --brand-active: #073a44;
+  --brand-soft: #d4ecf0;
+  --brand-ink: #094a56;
+  --focus-ring: #0d5e6d;
+
+  /* Status pairs (always icon + label + color; contrast >= 4.5:1) */
+  --status-reported-bg: #e4effa;
+  --status-reported-fg: #1f4a75;
+  --status-progress-bg: #fbf1d6;
+  --status-progress-fg: #6e4a00;
+  --status-done-bg: #d4ecf0;
+  --status-done-fg: #094a56;
+  --status-resolved-bg: #ddf3e7;
+  --status-resolved-fg: #145334;
+  --status-reopened-bg: #fadfda;
+  --status-reopened-fg: #84231d;
+  --status-autoclosed-bg: #e5ecee;
+  --status-autoclosed-fg: #3a4e54;
+
+  /* Tinted shadows (hue 192, never pure black; light from top-left) */
+  --shadow-sm: 1px 2px 6px rgba(10, 42, 50, 0.08), 0 1px 2px rgba(10, 42, 50, 0.06);
+  --shadow-md: 4px 8px 20px rgba(10, 42, 50, 0.11), 1px 2px 6px rgba(10, 42, 50, 0.07);
+  --shadow-brand: 3px 6px 16px rgba(9, 74, 86, 0.24);
+
+  /* Eased brand gradient (multi-stop) */
+  --hero-gradient: linear-gradient(
+    155deg,
+    #e2eff2 0%,
+    #eaf3f5 28%,
+    #f1f7f8 58%,
+    #f4f8f9 100%
+  );
+
+  /* Typography scale */
+  --text-display: clamp(2rem, 6vw, 3.5rem);
+  --text-h1: clamp(1.5rem, 3.5vw, 2.25rem);
+  --text-h2: 1.25rem;
+  --text-h3: 1.0625rem;
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+
+  /* Spacing scale (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Layout */
+  --container-max: 72rem;
+  --form-max: 34rem;
+  --header-height: 3.5rem;
+  --bottom-nav-height: 4.25rem;
+  --tap-min: 2.75rem;
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-pill: 9999px;
+
+  /* Motion (transform & opacity only) */
+  --duration-fast: 140ms;
+  --duration-base: 240ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a1417;
+    --surface: #112126;
+    --surface-subtle: #182c33;
+    --surface-strong: #213942;
+    --border: #29444d;
+    --border-strong: #5c828c;
+
+    --text: #ecf3f5;
+    --text-muted: #9fb8bf;
+    --text-inverse: #06181c;
+
+    --brand: #53c1d4;
+    --brand-hover: #71cfe0;
+    --brand-active: #3aa9bc;
+    --brand-soft: #12363e;
+    --brand-ink: #9de2ee;
+    --focus-ring: #71cfe0;
+
+    --status-reported-bg: #15283b;
+    --status-reported-fg: #9bc6f2;
+    --status-progress-bg: #2e230b;
+    --status-progress-fg: #f2c96b;
+    --status-done-bg: #12363e;
+    --status-done-fg: #8edbe8;
+    --status-resolved-bg: #102b1e;
+    --status-resolved-fg: #7fd9a8;
+    --status-reopened-bg: #361715;
+    --status-reopened-fg: #f5a09a;
+    --status-autoclosed-bg: #1f2d31;
+    --status-autoclosed-fg: #b2c2c7;
+
+    --shadow-sm: 1px 2px 6px rgba(2, 10, 12, 0.35), 0 1px 2px rgba(2, 10, 12, 0.25);
+    --shadow-md: 4px 10px 24px rgba(2, 10, 12, 0.45), 1px 2px 6px rgba(2, 10, 12, 0.3);
+    --shadow-brand: 3px 6px 18px rgba(83, 193, 212, 0.22);
+
+    --hero-gradient: linear-gradient(
+      155deg,
+      #112a31 0%,
+      #0e2228 32%,
+      #0b191d 64%,
+      #0a1417 100%
+    );
+  }
+}
+
+[data-theme="dark"] {
+  --bg: #0a1417;
+  --surface: #112126;
+  --surface-subtle: #182c33;
+  --surface-strong: #213942;
+  --border: #29444d;
+  --border-strong: #5c828c;
+
+  --text: #ecf3f5;
+  --text-muted: #9fb8bf;
+  --text-inverse: #06181c;
+
+  --brand: #53c1d4;
+  --brand-hover: #71cfe0;
+  --brand-active: #3aa9bc;
+  --brand-soft: #12363e;
+  --brand-ink: #9de2ee;
+  --focus-ring: #71cfe0;
+
+  --status-reported-bg: #15283b;
+  --status-reported-fg: #9bc6f2;
+  --status-progress-bg: #2e230b;
+  --status-progress-fg: #f2c96b;
+  --status-done-bg: #12363e;
+  --status-done-fg: #8edbe8;
+  --status-resolved-bg: #102b1e;
+  --status-resolved-fg: #7fd9a8;
+  --status-reopened-bg: #361715;
+  --status-reopened-fg: #f5a09a;
+  --status-autoclosed-bg: #1f2d31;
+  --status-autoclosed-fg: #b2c2c7;
+
+  --shadow-sm: 1px 2px 6px rgba(2, 10, 12, 0.35), 0 1px 2px rgba(2, 10, 12, 0.25);
+  --shadow-md: 4px 10px 24px rgba(2, 10, 12, 0.45), 1px 2px 6px rgba(2, 10, 12, 0.3);
+  --shadow-brand: 3px 6px 18px rgba(83, 193, 212, 0.22);
+
+  --hero-gradient: linear-gradient(
+    155deg,
+    #112a31 0%,
+    #0e2228 32%,
+    #0b191d 64%,
+    #0a1417 100%
+  );
+}

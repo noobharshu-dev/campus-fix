@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-strong: var(--surface-strong);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-inverse: var(--text-inverse);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-active: var(--brand-active);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+code,
+pre,
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: slashed-zero tabular-nums;
+}
+
+/* Keep opening quotes hanging cleanly outside text blocks */
+blockquote {
+  hanging-punctuation: first;
+  text-indent: -0.35em;
+}
+
+/* Highlighted counter phrases stick slightly past text bounds */
+.highlight-mark {
+  padding-inline: 0.2em;
+  margin-inline: -0.2em;
+  border-radius: var(--radius-sm);
+  background-color: var(--brand-soft);
+  color: var(--brand-ink);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Always keep a high-contrast visible focus ring */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Subtle top-left highlight edge for stacked surfaces */
+.surface-card {
+  background-color: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border-block-start: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+[data-theme="dark"] .surface-card {
+  border-block-start: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.status-badge-reported {
+  background-color: var(--status-reported-bg);
+  color: var(--status-reported-fg);
+}
+
+.status-badge-in_progress {
+  background-color: var(--status-progress-bg);
+  color: var(--status-progress-fg);
+}
+
+.status-badge-done {
+  background-color: var(--status-done-bg);
+  color: var(--status-done-fg);
+}
+
+.status-badge-resolved {
+  background-color: var(--status-resolved-bg);
+  color: var(--status-resolved-fg);
+}
+
+.status-badge-reopened {
+  background-color: var(--status-reopened-bg);
+  color: var(--status-reopened-fg);
+}
+
+.status-badge-auto_closed {
+  background-color: var(--status-autoclosed-bg);
+  color: var(--status-autoclosed-fg);
+}
+
+/* Never invert user photos in dark mode */
+img {
+  filter: none;
+}
+
+.hero-surface {
+  background: var(--hero-gradient);
+}
+
+/* Safe-area spacing for fixed mobile bottom nav */
+.app-main-padding {
+  padding-block-end: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + var(--space-8));
+}
+
+@media (min-width: 768px) {
+  .app-main-padding {
+    padding-block-end: var(--space-12);
+  }
+}

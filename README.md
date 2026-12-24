@@ -1,0 +1,95 @@
+# CampusFix — Campus Issue Tracker with a Public Board
+
+A mobile-first PWA where students report campus problems (fans, lights, taps, projectors) with a photo, HODs resolve them, and everyone tracks status on an anonymous public board.
+
+Built with Next.js (App Router, TypeScript, Tailwind CSS) and Supabase (Postgres, Auth, Storage).
+
+## Architecture
+
+```
+src/
+  app/                 App Router pages (thin: fetch via lib/api, render components)
+    tokens.css         Light & dark design tokens (mineral teal hue ~192)
+    globals.css        Tailwind v4 import + base accessibility & motion rules
+    login/, signup/    Email/password auth (@rcciit.edu.in enforced)
+    auth/callback/     Supabase email confirmation code exchange
+  components/
+    ui/                Reusable primitives (Button, Field, StatusBadge, ThemeToggle)
+    layout/            Navigation shell (AppShell, TopHeader, BottomNav, Footer)
+    features/          Feature modules (board/, auth/)
+  lib/
+    api/               Only layer that talks to Supabase
+    supabase/          Browser, server, and proxy (@supabase/ssr) clients
+    config/env.ts      Central env var validation
+    errors.ts          AppError and friendly DB/auth error mapping
+    utils/             Date formatting, status labels, safe redirect helper
+  types/database.ts    TypeScript types matching supabase/schema.sql
+  proxy.ts             Next.js 16 session refresh proxy
+supabase/
+  schema.sql           Source of truth for tables, RLS, RPCs, views, storage policies
+docs/
+  PRD.md, TRD.md, UX_FLOW.md, DESIGN.md, HARDENING_CHECKLIST.md, PHASE_PROMPTS.md
+```
+
+**Core database rules (enforced in `supabase/schema.sql`):**
+- Public pages read only `public_issues` and `public_issue_photos` (no `reporter_id`).
+- Clients never write directly to `issues`, `issue_photos`, `issue_events`, or `me_too` — writes go strictly through RPC functions in later phases.
+- Student sign-up is restricted to `@rcciit.edu.in` by the `enforce_email_domain` database trigger.
+
+## Setup
+
+### 1. Supabase
+1. Create a new Supabase project.
+2. Open **SQL Editor**, paste the entire contents of `supabase/schema.sql`, and run it once.
+3. Under **Database → Extensions**, enable `pg_cron`, then run the two `cron.schedule` lines from section 6 of `supabase/schema.sql`.
+4. Under **Authentication → Providers / Settings**:
+   - Keep **Confirm email** enabled.
+   - Set **Minimum password length** to `8`.
+5. (Optional) Create demo HOD accounts following section 13 of `supabase/schema.sql`.
+
+### 2. Environment variables
+Copy `.env.example` to `.env.local` and fill in your Supabase values:
+
+```bash
+cp .env.example .env.local
+```
+
+| Variable | Where to find it | Scope |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → Data API | Browser + Server |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase → Project Settings → API Keys (**Publishable key**, `sb_publishable_...`) | Browser + Server |
+| `NEXT_PUBLIC_ALLOWED_EMAIL_DOMAIN` | Optional (defaults to `rcciit.edu.in`) | Browser + Server |
+
+Never commit `.env.local` or expose your Supabase **Secret key** (`sb_secret_...`) as a `NEXT_PUBLIC_*` variable.
+
+### 3. Run locally
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+### 4. Verify
+```bash
+npm run lint
+npm run build
+```
+
+### 5. Deploy to Vercel
+1. Push this repo to GitHub.
+2. Import the repo in Vercel.
+3. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (your Publishable key) in **Vercel → Settings → Environment Variables**.
+4. Deploy. Add your Vercel URL under **Supabase → Authentication → URL Configuration → Redirect URLs** (`https://<your-app>.vercel.app/auth/callback`).
+
+## Build Status
+
+- **Phase 1 (Skeleton):** Complete — design tokens (light/dark), fonts, navigation shell, Supabase SSR clients, `@rcciit.edu.in` sign-up & login, read-only public board reading `public_issues`.
+- **Phase 2 (Report flow & public board):** Complete — `/report` with live rear-camera capture (`getUserMedia` + canvas), gallery upload fallback, ~1280px JPEG compression under 300 KB, location/category chip pickers, similar-issue check with `add_me_too`, `sessionStorage` draft persistence across login, photo upload to `issue-photos/<user_id>/<random>.jpg`, `submit_issue` RPC; `/` filters (status + department), pagination, and 30s visible-tab polling; `/issue/[id]` details, before/after comparison slider, side-by-side photos with server timestamps, and RLS-scoped status history.
+- **Upcoming:** Phase 3 (`/hod`), Phase 4 (confirm/reopen + `/my` + Realtime notifications), Phase 5 (Resend email & weekly digest), Phase 6 (Serwist PWA), Phase 7 (hardening & legal pages).
+
+## Open-licensed fonts & icons
+- **Bricolage Grotesque** (headings) — SIL Open Font License via Google Fonts (`next/font/google`).
+- **Atkinson Hyperlegible Next** (body) — SIL Open Font License via Google Fonts (`next/font/google`).
+- **JetBrains Mono** (counters/IDs, slashed zeros) — SIL Open Font License via Google Fonts (`next/font/google`).
+- **Lucide React** (icons) — ISC License.
