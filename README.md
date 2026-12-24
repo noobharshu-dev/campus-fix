@@ -82,13 +82,38 @@ npm run build
 3. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (your Publishable key) in **Vercel → Settings → Environment Variables**.
 4. Deploy. Add your Vercel URL under **Supabase → Authentication → URL Configuration → Redirect URLs** (`https://<your-app>.vercel.app/auth/callback`).
 
+### 6. Phase 5: Email notifications & weekly HOD digest (Resend)
+Email is handled by two Supabase Edge Functions under `supabase/functions/` so the Resend API key never touches the browser or the repo:
+- `notify-status-email` — sends one email per new `notifications` row (status changes & day 1/2 reminders).
+- `weekly-hod-digest` — sends each active HOD the top 10 overdue open issues in their department with photo links and report counts.
+
+Setup steps:
+1. Create a free [Resend](https://resend.com) account, verify a sender domain (or use Resend's sandbox sender for testing), and create an API key.
+2. Set **Supabase Edge Function secrets** (never commit them):
+   ```bash
+   npx supabase secrets set \
+     RESEND_API_KEY=re_xxxxxxxxx \
+     RESEND_FROM_EMAIL="CampusFix <noreply@yourdomain.com>" \
+     APP_URL=https://campus-issue-tracker-rcciit.vercel.app \
+     WEBHOOK_SECRET=<generate-a-long-random-string> \
+     DIGEST_SECRET=<generate-another-long-random-string>
+   ```
+3. Deploy both Edge Functions (`--no-verify-jwt` because they verify `WEBHOOK_SECRET` / `DIGEST_SECRET` directly):
+   ```bash
+   npx supabase functions deploy notify-status-email --no-verify-jwt
+   npx supabase functions deploy weekly-hod-digest --no-verify-jwt
+   ```
+4. In **Supabase Dashboard → Database → Webhooks**, create a webhook on `public.notifications` (`INSERT`) pointing to `notify-status-email` with HTTP header `x-webhook-secret: <WEBHOOK_SECRET>`.
+5. Run the commented Vault + `pg_cron` SQL in `supabase/email_setup.sql` to schedule `weekly-hod-digest` every Monday at 09:00 IST (`30 3 * * 1` UTC).
+
 ## Build Status
 
 - **Phase 1 (Skeleton):** Complete — design tokens (light/dark), fonts, navigation shell, Supabase SSR clients, `@rcciit.edu.in` sign-up & login, read-only public board reading `public_issues`.
 - **Phase 2 (Report flow & public board):** Complete — `/report` with live rear-camera capture (`getUserMedia` + canvas), gallery upload fallback, ~1280px JPEG compression under 300 KB, location/category chip pickers, similar-issue check with `add_me_too`, `sessionStorage` draft persistence across login, photo upload to `issue-photos/<user_id>/<random>.jpg`, `submit_issue` RPC; `/` filters (status + department), pagination, and 30s visible-tab polling; `/issue/[id]` details, before/after comparison slider, side-by-side photos with server timestamps, and RLS-scoped status history.
 - **Phase 3 (HOD flow):** Complete — server-guarded `/hod` queue (`hod` and `admin` roles only, everyone else redirected) reading `public_issues` filtered by department with disputed (`reopened`) issues pinned on top and sorted by report count descending; `Start work` (`mark_in_progress`), `Mark as done` (`mark_done` with optional live-camera-only photo — no gallery upload), optional `handled_by` note, side-by-side reopen vs earlier photos, and `hod_reply` for disputed issues.
 - **Phase 4 (Close the loop):** Complete — reporter-only `"Is it fixed?"` panel on `/issue/[id]` (`confirm_fixed` and `reopen_issue` with live-camera-only proof photos), `/my` page listing the user's own reports (`issues`) and notifications, live header `NotificationBell` subscribed via Supabase Realtime (`INSERT`/`UPDATE` on `notifications`, unread count badge, `read`-only updates), and `auto_closed` shown as `Resolved (not verified)`.
-- **Upcoming:** Phase 5 (Resend email & weekly digest), Phase 6 (Serwist PWA), Phase 7 (hardening & legal pages).
+- **Phase 5 (Email & weekly digest):** Complete (code & setup SQL) — `notify-status-email` and `weekly-hod-digest` Supabase Edge Functions using Resend with secret-header verification and HTML escaping, plus `supabase/email_setup.sql`. Requires deploying functions & adding Resend secrets in Supabase.
+- **Upcoming:** Phase 6 (Serwist PWA), Phase 7 (hardening & legal pages).
 
 ## Open-licensed fonts & icons
 - **Bricolage Grotesque** (headings) — SIL Open Font License via Google Fonts (`next/font/google`).
