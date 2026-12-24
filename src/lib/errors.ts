@@ -98,6 +98,14 @@ export function toUserMessage(error: unknown): string {
     return "The selected location is no longer available. Please pick another location.";
   }
 
+  if (msg.includes("not allowed")) {
+    return "You do not have permission to update this issue.";
+  }
+
+  if (msg.includes("note must be 1 to 500")) {
+    return "Please write a short reply between 1 and 500 characters.";
+  }
+
   if (
     msg.includes("row-level security policy") &&
     msg.includes("objects")

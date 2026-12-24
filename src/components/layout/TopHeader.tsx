@@ -65,14 +65,18 @@ export function TopHeader({ user }: TopHeaderProps) {
             >
               My reports
             </span>
-            {user?.role === "hod" && (
-              <span
-                aria-disabled="true"
-                title="Available in Phase 3"
-                className="cursor-not-allowed whitespace-nowrap rounded-[var(--radius-md)] px-3 py-2 text-[var(--text-sm)] font-medium text-[var(--text-muted)] opacity-60"
+            {(user?.role === "hod" || user?.role === "admin") && (
+              <Link
+                href="/hod"
+                aria-current={pathname === "/hod" ? "page" : undefined}
+                className={`whitespace-nowrap rounded-[var(--radius-md)] px-3 py-2 text-[var(--text-sm)] font-semibold ${
+                  pathname === "/hod"
+                    ? "bg-[var(--brand-soft)] text-[var(--brand-ink)]"
+                    : "text-[var(--text-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text)]"
+                }`}
               >
                 HOD queue
-              </span>
+              </Link>
             )}
             {user?.role === "admin" && (
               <span

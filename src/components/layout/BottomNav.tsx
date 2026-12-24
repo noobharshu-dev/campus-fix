@@ -16,6 +16,12 @@ export interface BottomNavProps {
 export function BottomNav({ user }: BottomNavProps) {
   const pathname = usePathname();
   const showRoleTab = user?.role === "hod" || user?.role === "admin";
+  const gridCols =
+    user?.role === "admin"
+      ? "grid-cols-5"
+      : showRoleTab
+        ? "grid-cols-4"
+        : "grid-cols-3";
 
   return (
     <nav
@@ -23,9 +29,7 @@ export function BottomNav({ user }: BottomNavProps) {
       className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border)] bg-[var(--surface)] pb-[env(safe-area-inset-bottom)] shadow-[var(--shadow-md)] md:hidden"
     >
       <div
-        className={`mx-auto grid h-[var(--bottom-nav-height)] max-w-[var(--container-max)] items-center gap-1 px-2 ${
-          showRoleTab ? "grid-cols-4" : "grid-cols-3"
-        }`}
+        className={`mx-auto grid h-[var(--bottom-nav-height)] max-w-[var(--container-max)] items-center gap-1 px-2 ${gridCols}`}
       >
         <Link
           href="/"
@@ -62,15 +66,19 @@ export function BottomNav({ user }: BottomNavProps) {
           <span>My</span>
         </span>
 
-        {user?.role === "hod" && (
-          <span
-            aria-disabled="true"
-            title="HOD queue arrives in Phase 3"
-            className="flex min-h-[var(--tap-min)] cursor-not-allowed flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-[var(--radius-md)] px-2 text-[var(--text-xs)] font-medium text-[var(--text-muted)] opacity-60"
+        {(user?.role === "hod" || user?.role === "admin") && (
+          <Link
+            href="/hod"
+            aria-current={pathname === "/hod" ? "page" : undefined}
+            className={`flex min-h-[var(--tap-min)] flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-[var(--radius-md)] px-2 text-[var(--text-xs)] font-semibold ${
+              pathname === "/hod"
+                ? "bg-[var(--brand-soft)] text-[var(--brand-ink)]"
+                : "text-[var(--text-muted)]"
+            }`}
           >
             <ClipboardList className="h-5 w-5" aria-hidden="true" />
             <span>HOD</span>
-          </span>
+          </Link>
         )}
 
         {user?.role === "admin" && (

@@ -157,6 +157,11 @@ export interface CurrentUserSummary {
   departmentId: string | null;
 }
 
+export interface HodQueueIssue extends PublicIssue {
+  photos: PublicIssuePhoto[];
+  hodNotes: IssueEvent[];
+}
+
 export interface BoardFilters {
   status: IssueStatus | "all";
   departmentId: string | "all";

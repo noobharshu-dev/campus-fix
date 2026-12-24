@@ -86,7 +86,8 @@ npm run build
 
 - **Phase 1 (Skeleton):** Complete — design tokens (light/dark), fonts, navigation shell, Supabase SSR clients, `@rcciit.edu.in` sign-up & login, read-only public board reading `public_issues`.
 - **Phase 2 (Report flow & public board):** Complete — `/report` with live rear-camera capture (`getUserMedia` + canvas), gallery upload fallback, ~1280px JPEG compression under 300 KB, location/category chip pickers, similar-issue check with `add_me_too`, `sessionStorage` draft persistence across login, photo upload to `issue-photos/<user_id>/<random>.jpg`, `submit_issue` RPC; `/` filters (status + department), pagination, and 30s visible-tab polling; `/issue/[id]` details, before/after comparison slider, side-by-side photos with server timestamps, and RLS-scoped status history.
-- **Upcoming:** Phase 3 (`/hod`), Phase 4 (confirm/reopen + `/my` + Realtime notifications), Phase 5 (Resend email & weekly digest), Phase 6 (Serwist PWA), Phase 7 (hardening & legal pages).
+- **Phase 3 (HOD flow):** Complete — server-guarded `/hod` queue (`hod` and `admin` roles only, everyone else redirected) reading `public_issues` filtered by department with disputed (`reopened`) issues pinned on top and sorted by report count descending; `Start work` (`mark_in_progress`), `Mark as done` (`mark_done` with optional live-camera-only photo — no gallery upload), optional `handled_by` note, side-by-side reopen vs earlier photos, and `hod_reply` for disputed issues.
+- **Upcoming:** Phase 4 (confirm/reopen + `/my` + Realtime notifications), Phase 5 (Resend email & weekly digest), Phase 6 (Serwist PWA), Phase 7 (hardening & legal pages).
 
 ## Open-licensed fonts & icons
 - **Bricolage Grotesque** (headings) — SIL Open Font License via Google Fonts (`next/font/google`).
